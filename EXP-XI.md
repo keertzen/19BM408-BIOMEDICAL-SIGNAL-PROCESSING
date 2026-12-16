@@ -1,38 +1,30 @@
-# ECG Signal Analysis and QRS Detection using MATLAB
-# AIM:
+# Power Spectral Analysis of EEG Signal
+# AIM :
 
-To analyze an ECG signal and detect QRS complexes using MATLAB.
+To perform spectral analysis of an EEG signal using FFT in MATLAB.
 
-# THEORY:
+# THEORY :
 
-Electrocardiography (ECG) is a diagnostic technique used to measure the electrical activity of the heart. The ECG signal is generated due to the depolarization and repolarization of cardiac muscle cells during each heartbeat.
-A typical ECG waveform consists of several components:
+EEG signals contain multiple frequency components that correspond to different brain activities. Spectral analysis is a technique used to identify the distribution of signal power across different frequency components.
+The Fast Fourier Transform (FFT) is an efficient algorithm used to compute the Discrete Fourier Transform (DFT). It converts the signal from the time domain into the frequency domain, allowing us to observe the dominant frequencies present in the EEG signal.
+The mathematical expression for the Discrete Fourier Transform is:
 
-•	P wave – atrial depolarization
+X(k)=∑_(n=0)^(N-1)▒〖x(n)〗 e^(-j2πkn/N)
 
-•	QRS complex – ventricular depolarization
-
-•	T wave – ventricular repolarization
-
-Among these components, the QRS complex has the highest amplitude and is the most significant feature used for detecting heart rate and cardiac abnormalities.
-ECG signals are often affected by noise such as:
-
-•	baseline wander
-
-•	muscle noise
-
-•	power-line interference (50 Hz)
-
-Signal processing techniques are used to filter noise and extract useful features from ECG signals. One important technique is QRS detection, which identifies the location of ventricular depolarization peaks.
-MATLAB provides functions such as findpeaks() that help detect QRS complexes automatically. Detecting QRS peaks allows biomedical engineers and doctors to calculate heart rate and identify arrhythmias.
+where:
+x(n)= input signal
+X(k)= frequency spectrum
+N= number of samples
+Using FFT, the computational complexity is reduced from N² operations to N log₂ N operations, making it suitable for real-time biomedical signal analysis.
+Spectral analysis helps in identifying EEG rhythms such as alpha and beta waves, which are important in neurological studies, sleep analysis, and brain-computer interface systems.
 
 # ALGORITHM :
-1.	Load ECG signal data.
-2.	Define the sampling frequency.
-3.	Plot the ECG signal waveform.
-4.	Apply a threshold-based method to detect QRS peaks.
-5.	Mark the detected peaks on the ECG signal.
-6.	Display the result.
+1)Load EEG signal data.
+2)Define the sampling frequency.
+3)Apply FFT to convert the signal to the frequency domain.    
+4)Compute magnitude spectrum.
+5) Plot the power spectrum.
+6) Identify dominant frequency components.
 
 # MATLAB CODE :
 ~~~
@@ -40,25 +32,22 @@ clc;
 clear;
 close all;
 
-load ecgdata.mat
+load eegdata.mat
 
-fs = 360;
-t = (0:length(ecg)-1)/fs;
+fs = 256;
+N = length(eeg);
 
-plot(t,ecg);
-hold on
+X = fft(eeg);
+f = (0:N-1)*(fs/N);
 
-[pks,locs] = findpeaks(ecg,'MinPeakHeight',0.5);
-
-plot(locs/fs,pks,'ro')
-
-xlabel('Time (seconds)');
-ylabel('Amplitude');
-title('ECG Signal with QRS Detection');
+plot(f,abs(X));
+xlabel('Frequency (Hz)');
+ylabel('Magnitude');
+title('EEG Frequency Spectrum');
 grid on;
 ~~~
 # OUTPUT GRAPH :
-<img width="1247" height="822" alt="image" src="https://github.com/user-attachments/assets/8f3c6848-65d5-4c1d-bc86-dab178fd8305" />
+<img width="1252" height="822" alt="image" src="https://github.com/user-attachments/assets/f47b5c14-a90d-4f20-bb4d-e11ecd6f80df" />
 
 # RESULT :
-The ECG signal was analyzed and QRS complexes were successfully detected using MATLAB.
+The EEG signal spectrum was successfully obtained using FFT and frequency components were analyzed.
