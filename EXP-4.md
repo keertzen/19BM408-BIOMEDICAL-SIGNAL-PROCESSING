@@ -51,37 +51,11 @@ Twiddle factors are applied after subtraction
 6)Stop the program
 
 # MATLAB CODE :
-~~~
-% DIF - RADIX-2 FAST FOURIER TRANSFORM
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 20 AM" src="https://github.com/user-attachments/assets/c48e7198-a461-4893-a141-ea5cdd0fbd94" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 20 AM (1)" src="https://github.com/user-attachments/assets/f1023e72-0988-4b85-ab5a-05b863ca3d2b" />
 
-clc;
-clear;
-close all;
-
-% Input discrete-time signal (N = 8, power of 2)
-x = [1 2 3 4 4 3 2 1];
-N = length(x);
-
-% Compute FFT (Radix-2 DIF)
-X = fft(x);
-
-% Display FFT values
-disp('DIF-FFT Output:');
-disp(X);
-
-% Frequency index
-k = 0:N-1;
-
-% Plot magnitude spectrum
-figure;
-stem(k, abs(X), 'filled');
-xlabel('Frequency index k');
-ylabel('|X(k)|');
-title('Magnitude Spectrum using Radix-2 DIF FFT');
-grid on;
-~~~
 # OUTPUT GRAPH :
-<img width="677" height="478" alt="image" src="https://github.com/user-attachments/assets/2adc8700-aa76-4e6a-a86e-b4818507bb28" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 20 AM (2)" src="https://github.com/user-attachments/assets/93bce4a7-0a50-452b-9926-d8d8bd2edbeb" />
 
 # RESULT :
 Thus, the Fast Fourier Transform of the given discrete-time signal was successfully computed using the Radix-2 Decimation-in-Frequency (DIF) FFT algorithm in MATLAB.
