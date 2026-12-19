@@ -67,54 +67,12 @@ Plot magnitude and phase response.
 7)Verify that the designed filter meets the given constraints.
 
 # MATLAB CODE :
-~~~
-clc;
-clear;
-close all;
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 22 AM" src="https://github.com/user-attachments/assets/12e359ed-1495-48da-b268-ea5c7a306d01" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 22 AM (1)" src="https://github.com/user-attachments/assets/d86ee9e5-8093-47f9-a71d-76c0e4cef367" />
 
-T = 1;   % Sampling period
-
-wp = 0.2*pi;    % Passband frequency
-ws = 0.32*pi;   % Stopband frequency
-
-Ap = -20*log10(0.8);   % Passband ripple in dB
-As = -20*log10(0.2);   % Stopband attenuation in dB
-
-% Pre-warping
-Wp = (2/T)*tan(wp/2);
-Ws = (2/T)*tan(ws/2);
-
-% Order and cutoff frequency
-[N, Wn] = cheb1ord(Wp, Ws, Ap, As, 's');
-
-% Analog Chebyshev filter
-[b, a] = cheby1(N, Ap, Wn, 's');
-
-% Bilinear transformation
-[bd, ad] = bilinear(b, a, 1/T);
-
-% Frequency response
-[H, w] = freqz(bd, ad, 1024);
-
-% Plot magnitude response
-figure;
-plot(w/pi, abs(H));
-grid on;
-xlabel('Normalized Frequency (\times\pi rad/sample)');
-ylabel('Magnitude |H(w)|');
-title('Magnitude Response of Digital Chebyshev LPF');
-
-% Plot phase response
-figure;
-plot(w/pi, angle(H));
-grid on;
-xlabel('Normalized Frequency (\times\pi rad/sample)');
-ylabel('Phase (radians)');
-title('Phase Response of Digital Chebyshev LPF');
-~~~
 # OUTPUT GRAPH :
-<img width="705" height="479" alt="image" src="https://github.com/user-attachments/assets/2a4b97a3-31b3-439f-8603-3ee7b8d6d233" />
-<img width="716" height="483" alt="image" src="https://github.com/user-attachments/assets/c1ab44f0-785e-4ba7-baca-2516ce03d8fb" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 22 AM (2)" src="https://github.com/user-attachments/assets/f05cb723-ad5f-4a2c-82de-7f3116b26f48" />
+
 
 # RESULT:
 A digital Chebyshev low pass filter satisfying the given specifications was successfully designed using the bilinear transformation method and its frequency response was verified using MATLAB.
