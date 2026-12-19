@@ -28,37 +28,8 @@ Where:
 7)Stop the program
 
 # MATLAB CODE :
-~~~
-% Computation of DFT of a Discrete-Time Signal
+<img width="1200" height="1600" alt="WhatsApp Image 2026-12-19 at 10 45 18 AM (2)" src="https://github.com/user-attachments/assets/a8bbd5cd-2f06-4877-863c-368b8c39527d" />
 
-clc;
-clear;
-close all;
-
-% Input discrete-time signal
-x = [1 1 1 1];
-
-% Length of the signal
-N = length(x);
-
-% Compute DFT using FFT
-X = fft(x);
-
-% Display DFT values
-disp('DFT of the given signal is:');
-disp(X);
-
-% Frequency index
-k = 0:N-1;
-
-% Plot magnitude spectrum
-figure;
-stem(k, abs(X), 'filled');
-xlabel('Frequency index k');
-ylabel('|X(k)|');
-title('Magnitude Spectrum of DFT');
-grid on;
-~~~
 # OUTPUT GRAPH :
 <img width="693" height="486" alt="image" src="https://github.com/user-attachments/assets/fdbe29fe-ad98-4467-b5aa-8af0a091c9c0" />
 
