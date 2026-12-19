@@ -31,27 +31,13 @@ brain injuries. MATLAB provides efficient tools for signal visualization and pro
 6.	Display the result
 
 # MAT LAB CODE :
-~~~
-clc;
-clear;
-close all;
-
-% Load EEG signal
-load eegdata.mat
-
-fs = 256; % Sampling frequency
-t = (0:length(eeg)-1)/fs;
-
-% Plot EEG signal
-plot(t,eeg);
-xlabel('Time (seconds)');
-ylabel('Amplitude');
-title('EEG Signal');
-grid on;
-~~~
+<img width="1330" height="1600" alt="e57a01a4-4cff-4e9b-85ea-a251b3013610" src="https://github.com/user-attachments/assets/12b27cb7-3b46-4eaf-a3ec-8e8fa677dd4d" />
+<img width="1306" height="1599" alt="94b173c6-b8db-44ac-b83e-fc72650ff96f" src="https://github.com/user-attachments/assets/671b32c5-677e-42db-bec9-87fc91ae1b17" />
 
 # OUTPUT GRAPH :
-<img width="1222" height="822" alt="image" src="https://github.com/user-attachments/assets/1376dfa4-8abc-4807-8bd8-03a3ccd42c11" />
+<img width="718" height="1395" alt="dcb8f29b-2a84-42b4-9a25-0d5df3c5c203" src="https://github.com/user-attachments/assets/c77edc80-afab-4f83-9914-08b6fbda89d8" />
 
 # RESULT :
 The EEG signal was successfully analyzed and its waveform was visualized using MATLAB
+
+
