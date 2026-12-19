@@ -31,27 +31,11 @@ h(n)=h_d (n)⋅w(n)
 5.	Plot response
 
 # MATLAB CODE :
-~~~
-clc;
-clear;
-close all;
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 24 AM (2)" src="https://github.com/user-attachments/assets/c8057aaf-d49c-436a-82cb-6d574586e4a1" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 24 AM (3)" src="https://github.com/user-attachments/assets/9b846ce3-533d-4d66-9390-988a5e318b8a" />
 
-N = 20;
-wc = 0.4*pi;
-n = 0:N;
-alpha = N/2;
-
-hd = sin(wc*(n-alpha))./(pi*(n-alpha));
-hd(alpha+1) = wc/pi;
-
-w = hann(N+1)';
-h = hd.*w;
-
-freqz(h,1);
-title('FIR using Hanning Window');
-~~~
 # OUTPUT GRAPH :
-<img width="700" height="489" alt="image" src="https://github.com/user-attachments/assets/eaa219ea-517a-4d5e-afc7-35872ea2afb1" />
+<img width="1600" height="1200" alt="WhatsApp Image 2026-12-19 at 10 45 25 AM" src="https://github.com/user-attachments/assets/8764ac36-8724-49e6-bf45-e7976024f02e" />
 
 # RESULT :
 The FIR filter was designed using Hanning window.
